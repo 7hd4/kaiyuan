@@ -14,9 +14,9 @@ data class ResourceItem(
     val title: String,
     val type: String,
     val sources: MutableList<SourceLink> = mutableListOf(),
-    val cover: String = "",
-    val latest: String = "",
-    val updated: Boolean = false
+    var cover: String = "",
+    var latest: String = "",
+    var updated: Boolean = false
 )
 
 data class ChapterItem(
