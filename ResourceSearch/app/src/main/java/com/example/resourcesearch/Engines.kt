@@ -116,7 +116,7 @@ object RuleEngine {
                     }
                 }
             }
-            val direct = Regex("""https?://[^"\s<>]+?\.(?:m3u8|mp4)(?:\?[^"\s<>]*)?""").find(body)
+            val direct = Regex("https?://[^\"\\s<>]+?\\.(?:m3u8|mp4)(?:\\?[^\"\\s<>]*)?").find(body)
             if (direct != null) return direct.value
         } catch (_: Exception) {}
         return episodeUrl
