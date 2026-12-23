@@ -1,0 +1,29 @@
+name: Auto Unzip
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip and push
+        run: |
+          if [ -f "ResourceSearch-完整源码.zip" ]; then
+            unzip -o "ResourceSearch-完整源码.zip" -d .
+            rm "ResourceSearch-完整源码.zip"
+            git config --global user.name "github-actions[bot]"
+            git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Auto unzip source code" || echo "No changes"
+            git push
+          else
+            echo "未找到zip，跳过"
+          fi
