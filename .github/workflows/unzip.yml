@@ -1,29 +1,45 @@
-name: Auto Unzip
+name: Build Native Debug APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
 
-permissions:
-  contents: write
-
 jobs:
-  unzip:
+  build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ResourceSearch
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip and push
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-read-only: false
+
+      - name: Accept Android SDK licenses
         run: |
-          if [ -f "ResourceSearch-完整源码.zip" ]; then
-            unzip -o "ResourceSearch-完整源码.zip" -d .
-            rm "ResourceSearch-完整源码.zip"
-            git config --global user.name "github-actions[bot]"
-            git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "Auto unzip source code" || echo "No changes"
-            git push
+          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
           else
-            echo "未找到zip，跳过"
+            SDKMANAGER=$(find "$ANDROID_HOME" -name sdkmanager | head -n 1)
+            if [ -n "$SDKMANAGER" ]; then yes | "$SDKMANAGER" --licenses || true; fi
           fi
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk ResourceSearch-debug.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ResourceSearch-debug
+          path: ResourceSearch/ResourceSearch-debug.apk
