@@ -1,0 +1,45 @@
+[
+  {
+    "name": "示例小说HTML源",
+    "type": "小说",
+    "baseUrl": "https://example.com",
+    "searchUrl": "https://example.com/search?q={key}",
+    "mode": "html",
+    "listSelector": ".result-item",
+    "titleSelector": ".title",
+    "urlSelector": ".title a::attr(href)",
+    "latestSelector": ".chapter",
+    "detailTitleSelector": "",
+    "chapterListSelector": "#list a",
+    "chapterTitleSelector": "",
+    "chapterUrlSelector": "",
+    "contentSelector": "",
+    "headers": {},
+    "enabled": true,
+    "playUrlSelector": "",
+    "playUrlRegex": "",
+    "playJs": ""
+  },
+  {
+    "name": "示例动漫HTML源",
+    "type": "动漫",
+    "baseUrl": "https://example-anime.com",
+    "searchUrl": "https://example-anime.com/search?q={key}",
+    "mode": "html",
+    "listSelector": ".anime-item",
+    "titleSelector": ".anime-title",
+    "urlSelector": ".anime-title a::attr(href)",
+    "latestSelector": ".episode",
+    "chapterListSelector": ".episode-list a",
+    "chapterTitleSelector": "",
+    "chapterUrlSelector": "",
+    "headers": {
+      "User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36",
+      "Referer": "https://example-anime.com/"
+    },
+    "enabled": true,
+    "playUrlSelector": "video source",
+    "playUrlRegex": "https?://[^\"\\s]+?\\.(?:m3u8|mp4)(?:\\?[^\"\\s]*)?",
+    "playJs": ""
+  }
+]
