@@ -222,10 +222,16 @@ object RuleEngine {
         if (node == null || path.isBlank()) return node
         var cur: Any? = node
         for (part in path.split(".")) {
-            cur = when (cur) {
-                is JSONObject -> cur.opt(part)
-                is JSONArray -> part.toIntOrNull()?.let { idx ->
-                    if (idx in 0 until cur.length()) cur.opt(idx) else null
+            val current = cur
+            cur = when (current) {
+                is JSONObject -> current.opt(part)
+                is JSONArray -> {
+                    val idx = part.toIntOrNull()
+                    if (idx != null && idx in 0 until current.length()) {
+                        current.opt(idx)
+                    } else {
+                        null
+                    }
                 }
                 else -> null
             }
